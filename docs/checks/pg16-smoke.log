@@ -1,0 +1,16 @@
+== reset dazi_test16 audit schema (SQLAlchemy) ==
+reset ok
+RESET_EXIT=0
+== python -m alembic upgrade head ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial audit_events table
+ALEMBIC_EXIT=0
+== python scripts/pg16_smoke.py ==
+PG_VERSION: PostgreSQL 16.16 on x86_64-pc-linux-gnu
+PGVECTOR: 0.8.7
+AC1_OK supervisor other-site empty -> {'limit': 50, 'returned': 0, 'has_more': False, 'next_cursor': None}
+AC2_OK non-authorized 403
+AC3_OK audit.query rows 1 -> 2 (403 wrote none)
+SMOKE_RESULT: OK
+SMOKE_EXIT=0

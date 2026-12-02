@@ -1,0 +1,8 @@
+BASELINE (unmodified): 17 passed in 0.45s
+BASELINE_EXIT=0
+MUTATION A (site filter disabled) on AC1 tests: 2 failed, 1 passed in 0.47s
+MUTATION_A_EXIT=1
+MUTATION B (role gate disabled) on AC2 tests: 5 failed, 2 passed in 0.67s
+MUTATION_B_EXIT=1
+CLEAN_TREE_UNCHANGED=yes
+RESULT: mutations turn the AC tests red (tests are load bearing)

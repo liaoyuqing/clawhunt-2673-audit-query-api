@@ -1,0 +1,19 @@
+AC1|supervisor_other_site_items|[]|[]|docs/checks/pytest.log
+AC1|supervisor_other_site_returned|0|0|docs/checks/pytest.log
+AC1|supervisor_own_site_rows|12|12|docs/checks/pytest.log
+AC1|pg16_supervisor_other_site_returned|0|0|docs/checks/pg16-smoke.log
+AC2|unauthorized_role_http_status|403|403|docs/checks/pytest.log
+AC2|forbidden_writes_no_audit_record|no_new_record|no_new_record|docs/checks/pytest.log
+AC2|pg16_unauthorized_http_status|403|403|docs/checks/pg16-smoke.log
+AC3|audit_query_rows_after_two_queries|2|2|docs/checks/pytest.log
+AC3|empty_page_still_audited|1|1|docs/checks/pytest.log
+AC3|filter_capture_action|login|login|docs/checks/pytest.log
+AC3|pg16_audit_query_rows|2|2|docs/checks/pg16-smoke.log
+AC1|negative_control_ac1_tests_failed|2|2|docs/checks/negative-control.log
+AC2|negative_control_ac2_tests_failed|5|5|docs/checks/negative-control.log
+GLOBAL|pytest_passed_count|17|17|docs/checks/pytest.log
+GLOBAL|pytest_exit_code|0|0|docs/checks/pytest.log
+GLOBAL|pg16_alembic_exit_code|0|0|docs/checks/pg16-smoke.log
+GLOBAL|pg16_smoke_exit_code|0|0|docs/checks/pg16-smoke.log
+GLOBAL|pg16_server_version|PostgreSQL 16.16|PostgreSQL 16.16|docs/checks/pg16-smoke.log
+GLOBAL|pg16_pgvector_version|0.8.7|0.8.7|docs/checks/pg16-smoke.log
