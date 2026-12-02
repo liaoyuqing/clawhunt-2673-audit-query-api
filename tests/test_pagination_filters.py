@@ -27,14 +27,29 @@ def test_pagination_covers_all_rows_without_duplicates(client):
     assert len(times) == 20
 
 
-def test_limit_cap_is_100(client):
+def test_limit_default_and_max_within_range(client):
+    # Valid limit at the cap (100) is accepted and echoed as-is.
     resp = client.get(
         "/api/audit/events",
-        params={"limit": 500},
+        params={"limit": 100},
         headers=headers("auditor", AUDITOR),
     )
     assert resp.status_code == 200
     assert resp.json()["page"]["limit"] == 100
+
+
+def test_limit_over_100_returns_422_and_writes_no_audit(client, db_session):
+    # Requirement: at most 100 per page. limit beyond 100 must be rejected at
+    # validation time (422), not silently clamped, and must not write a record.
+    before = db_session.query(AuditEvent).count()
+    for bad in (101, 1000):
+        resp = client.get(
+            "/api/audit/events",
+            params={"limit": bad},
+            headers=headers("auditor", AUDITOR),
+        )
+        assert resp.status_code == 422, (bad, resp.status_code, resp.text)
+    assert db_session.query(AuditEvent).count() == before
 
 
 def test_filters_by_action_and_time_range(client):

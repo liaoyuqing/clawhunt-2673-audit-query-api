@@ -55,11 +55,9 @@ def list_audit_events(
     object_type: str | None = Query(default=None),
     object_id: str | None = Query(default=None),
     sensitivity: str | None = Query(default=None),
-    limit: int = Query(default=DEFAULT_PAGE_SIZE, ge=1, le=1000),
+    limit: int = Query(default=DEFAULT_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     cursor: str | None = Query(default=None),
 ):
-    limit = min(limit, MAX_PAGE_SIZE)
-
     stmt = select(AuditEvent)
     stmt = apply_scope(stmt, principal)
 

@@ -23,7 +23,7 @@ scoped by the caller's role, and writes one `audit.query` record per call.
 | object_type   | string          | exact match                             |
 | object_id     | string          | exact match                             |
 | sensitivity   | string          | exact match                             |
-| limit         | int 1..100      | page size, capped at 100                |
+| limit         | int 1..100      | page size; above 100 returns HTTP 422   |
 | cursor        | opaque string   | `page.next_cursor` from previous page |
 
 ## Responses

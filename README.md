@@ -100,7 +100,7 @@ Role matrix:
 `GET /api/audit/events`
 
 Query parameters: `created_from`, `created_to` (ISO 8601), `actor_user_id`,
-`action`, `object_type`, `object_id`, `sensitivity`, `limit` (1..100),
+`action`, `object_type`, `object_id`, `sensitivity`, `limit` (1..100; values above 100 are rejected with HTTP 422),
 `cursor` (opaque token from a previous page's `page.next_cursor`).
 
 Response:
